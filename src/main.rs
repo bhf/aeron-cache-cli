@@ -270,6 +270,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     } else {
         "http://localhost:7070/api/v1".to_string()
     };
+    // Trim a trailing slash so a caller-supplied ".../api/v1/" does not yield "//" in request paths.
+    let aeron_cache_api_url = aeron_cache_api_url.trim_end_matches('/').to_string();
 
     match cli.command {
         Commands::Create { name: cache_name } => {

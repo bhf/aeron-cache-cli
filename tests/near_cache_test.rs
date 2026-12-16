@@ -116,6 +116,17 @@ fn list_near_caches_handles_empty() {
 }
 
 #[test]
+fn trailing_slash_api_url_is_normalised() {
+    // A base URL supplied with a trailing slash must not yield "//" in the request path.
+    let (url, rx) = mock_server("[]");
+    let mut cmd = Command::cargo_bin("ac-cli").unwrap();
+    cmd.args(["--api-url", &format!("{}/", url)]).args(["list-near-caches"]);
+    cmd.assert().success();
+    let req = rx.recv().unwrap();
+    assert_eq!(req, "GET /api/v1/near/caches");
+}
+
+#[test]
 fn list_near_counter_caches_hits_correct_route() {
     let body = r#"[{"cacheId":"a","itemCount":5}]"#;
     let (text, req) = run(body, &["list-near-counter-caches"]);
