@@ -57,6 +57,22 @@ fn json_error_response_is_passed_through() {
 }
 
 #[test]
+fn json_get_cache_hash() {
+    let body = r#"{"cacheId":"c","operationStatus":"SUCCESS","hash":3735928559}"#;
+    let (_, v) = run_json(body, &["--json", "get-cache-hash", "c"]);
+    assert_eq!(v, json!({"cacheId":"c","operationStatus":"SUCCESS","hash":3735928559i64}));
+}
+
+#[test]
+fn json_get_counter_cache_hash() {
+    let body = r#"{"cacheId":"cc","operationStatus":"UNKNOWN_CACHE","hash":0}"#;
+    let (_, v) = run_json(body, &["--json", "get-counter-cache-hash", "cc"]);
+    assert_eq!(v["cacheId"], "cc");
+    assert_eq!(v["operationStatus"], "UNKNOWN_CACHE");
+    assert_eq!(v["hash"], 0);
+}
+
+#[test]
 fn json_list_caches_is_array() {
     let body = r#"[{"cacheId":"a","itemCount":1},{"cacheId":"b","itemCount":2}]"#;
     let (_, v) = run_json(body, &["--json", "list-caches"]);

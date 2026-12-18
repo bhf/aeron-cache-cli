@@ -4,9 +4,9 @@ use crate::countersrequests::{
 };
 use crate::countersresponses::{
     CancelCounterRemovalResult, ClearCounterCacheResult, CreateCounterResult,
-    DecrementCounterResult, DeleteCounterCacheResult, DeleteCounterResult, GetCounterResult,
-    GetCountersResult, IncrementCounterResult, PutCounterResult, PutTimedCounterResult,
-    SetCounterResult,
+    DecrementCounterResult, DeleteCounterCacheResult, DeleteCounterResult, GetCounterCacheHashResult,
+    GetCounterResult, GetCountersResult, IncrementCounterResult, PutCounterResult,
+    PutTimedCounterResult, SetCounterResult,
 };
 use reqwest::blocking::Client;
 use reqwest::header::CONTENT_TYPE;
@@ -254,6 +254,33 @@ pub(crate) fn process_get_counter_cache(
             }
         }
         GetCountersResult::Err(err) => {
+            println!("Error: {}", err.errorMsg);
+            println!("Help: {}", err.helpMsg);
+        }
+    }
+    Ok(())
+}
+
+pub(crate) fn process_get_counter_cache_hash(
+    rest_client: &Client,
+    aeron_cache_api_url: &str,
+    cache_name: &String,
+) -> Result<(), Box<dyn Error>> {
+    let url = &format!("{}/counters/hash/{}", aeron_cache_api_url, cache_name);
+    let response = rest_client.get(url).send()?;
+    let body = response.text()?;
+    if crate::output::print_json_if_enabled(&body) {
+        return Ok(());
+    }
+    let result: GetCounterCacheHashResult = serde_json::from_str(&body)?;
+
+    match result {
+        GetCounterCacheHashResult::Ok(resp) => {
+            println!("Counter Cache ID: {}", resp.cacheId);
+            println!("Status: {}", resp.operationStatus);
+            println!("Hash: {}", resp.hash);
+        }
+        GetCounterCacheHashResult::Err(err) => {
             println!("Error: {}", err.errorMsg);
             println!("Help: {}", err.helpMsg);
         }

@@ -106,6 +106,12 @@ enum Commands {
         name: String,
     },
 
+    #[command(about = "Get the content hash of a cache")]
+    GetCacheHash {
+        #[arg(help = "Name of the cache")]
+        name: String,
+    },
+
     #[command(about = "Clear all items from a cache")]
     ClearCache {
         #[arg(help = "Name of the cache to clear")]
@@ -202,6 +208,12 @@ enum Commands {
 
     #[command(about = "Get all counters from a counter cache")]
     GetCounterCache {
+        #[arg(help = "Name of the counter cache")]
+        name: String,
+    },
+
+    #[command(about = "Get the content hash of a counter cache")]
+    GetCounterCacheHash {
         #[arg(help = "Name of the counter cache")]
         name: String,
     },
@@ -312,6 +324,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         Commands::GetCache { name: cache_name } => {
             process_get_cache(&rest_client, &aeron_cache_api_url, &cache_name)?;
         }
+        Commands::GetCacheHash { name: cache_name } => {
+            process_get_cache_hash(&rest_client, &aeron_cache_api_url, &cache_name)?;
+        }
         Commands::ClearCache { name: cache_name } => {
             process_clear_cache(&rest_client, &aeron_cache_api_url, &cache_name)?;
         }
@@ -350,6 +365,9 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         Commands::GetCounterCache { name } => {
             process_get_counter_cache(&rest_client, &aeron_cache_api_url, &name)?;
+        }
+        Commands::GetCounterCacheHash { name } => {
+            process_get_counter_cache_hash(&rest_client, &aeron_cache_api_url, &name)?;
         }
         Commands::ClearCounterCache { name } => {
             process_clear_counter_cache(&rest_client, &aeron_cache_api_url, &name)?;
