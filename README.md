@@ -33,6 +33,7 @@ It exposes the following commands:
 - `create <name>`: Create a new cache
 - `delete <name>`: Delete a cache
 - `get-cache <name>`: Get all items from a cache
+- `get-cache-hash <name>`: Get the content hash of a cache
 - `clear-cache <name>`: Clear all items from a cache
 - `insert <name> <key> <value>`: Insert an item into a cache
 - `insert-timed <name> <key> <value> <ttl>`: Insert an item with a time-to-live (milliseconds) into a cache
@@ -46,6 +47,7 @@ It exposes the following commands:
 - `create-counter-cache <name>`: Create a new counter cache
 - `delete-counter-cache <name>`: Delete a counter cache
 - `get-counter-cache <name>`: Get all counters from a counter cache
+- `get-counter-cache-hash <name>`: Get the content hash of a counter cache
 - `clear-counter-cache <name>`: Clear all counters from a counter cache
 - `put-counter <name> <key> <value>`: Put a counter into a counter cache
 - `put-timed-counter <name> <key> <value> <ttl>`: Put a counter with a time-to-live (milliseconds) into a counter cache

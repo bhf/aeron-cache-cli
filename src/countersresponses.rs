@@ -53,6 +53,21 @@ pub(crate) enum GetCountersResult {
 
 #[allow(non_snake_case)]
 #[derive(serde::Deserialize, Debug)]
+pub(crate) struct GetCounterCacheHashResponse {
+    pub(crate) cacheId: String,
+    pub(crate) operationStatus: String,
+    pub(crate) hash: i64,
+}
+
+#[derive(serde::Deserialize, Debug)]
+#[serde(untagged)]
+pub(crate) enum GetCounterCacheHashResult {
+    Ok(GetCounterCacheHashResponse),
+    Err(ErrorResponse),
+}
+
+#[allow(non_snake_case)]
+#[derive(serde::Deserialize, Debug)]
 pub(crate) struct GetCounterResponse {
     pub(crate) cacheId: String,
     pub(crate) key: String,
